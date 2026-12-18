@@ -1,0 +1,287 @@
+<!DOCTYPE HTML>
+<!--
+	Arachnid project page - Magic Scripting
+-->
+<html>
+	<head>
+		<title>Arachnid | Magic Scripting</title>
+		<meta charset="utf-8" />
+		<meta name="description" content="Arachnid is a spider game where every strand of silk is simulated on the GPU. Pre-release prototype by Magic Scripting." />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+		<style>
+			body { background: transparent !important; }
+			#wrapper { background: transparent !important; }
+			#wrapper > .bg { display: none !important; visibility: hidden !important; }
+			.hero-video {
+				position: relative;
+				margin: 1.5rem 0 2rem;
+				border-radius: 8px;
+				overflow: hidden;
+				background: #000;
+			}
+			.hero-video img {
+				display: block;
+				width: 100%;
+				height: auto;
+				opacity: 0.85;
+			}
+			.hero-video__badge {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				background: rgba(0,0,0,0.75);
+				color: #fff;
+				padding: 0.75rem 1.25rem;
+				border-radius: 6px;
+				font-size: 0.9rem;
+				text-align: center;
+				max-width: 80%;
+			}
+			.screenshot-grid {
+				margin-top: 1.5rem;
+			}
+			.screenshot-grid img {
+				display: block;
+				width: 100%;
+				height: auto;
+				border-radius: 6px;
+			}
+			.planned-tag {
+				font-size: 0.75em;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: #f56a6a;
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Starfield Background -->
+				<canvas id="starfield-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;"></canvas>
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo">AR</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="../index.html">Home</a></li>
+							<li><a href="../about.html">About</a></li>
+							<li class="active"><a href="../projects.html">Projects</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="https://www.linkedin.com/in/adem-rguez" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a href="https://www.malt.fr/profile/ademrguez"><img src="https://www.appvizer.fr/media/application/29443/logo/logo-malt.png" alt="Malt" style="width: 20px; height: 20px; vertical-align: middle;"><span class="label"></span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Post -->
+							<section class="post">
+
+								<!-- 1. Hero -->
+								<header class="major">
+									<h1>Arachnid</h1>
+									<p>Walk, hang and shoot silk in a physically simulated world, building webs thread by thread to catch your prey.</p>
+								</header>
+								<p><em>Pre-release prototype by Magic Scripting.</em></p>
+
+								<!--
+									ASSET: hero video
+									TODO: upload the gameplay demo to YouTube as an UNLISTED video, then either:
+									  1) set data-youtube-id below to the video ID and uncomment the iframe embed, or
+									  2) replace this whole .hero-video block with the standard embed snippet.
+									Do not self-host the mp4 on the portfolio server.
+								-->
+								<div class="hero-video" data-youtube-id="vW-nvx17qdw" style="aspect-ratio:16/9;">
+									<iframe src="https://www.youtube-nocookie.com/embed/vW-nvx17qdw" title="Arachnid gameplay demo" style="position:absolute;inset:0;width:100%;height:100%;border:0;" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+								</div>
+
+								<!-- 2. What is Arachnid -->
+								<h2>What is Arachnid</h2>
+								<p>Arachnid is a spider game built around silk. Every strand is simulated on the GPU, so threads sag under load, stretch, snap when pulled too hard, and react when you cut them. The player controls a spider that walks on webs and surfaces, jumps, hangs from a single thread, and shoots new silk from its spinnerets.</p>
+								<p>The game is set in a quiet, grounded world seen close to the spider's point of view. The first playable area is a single suburban house. Flies fly into the silk and get stuck, and the spider can walk over and wrap them. Eating and a full survival loop are planned next.</p>
+
+								<!-- 3. Key features -->
+								<h2>Key features</h2>
+								<ul>
+									<li><strong>Silk that is simulated, not animated.</strong> Each thread is a chain of particles solved on the GPU, so webs respond to weight and force.</li>
+									<li><strong>Silk that breaks and remembers.</strong> Threads stretch, can permanently deform, and break when the load is too high. Cut a thread and the web responds.</li>
+									<li><strong>A spider that walks, jumps and hangs on silk.</strong> Land on a web, or hang from one strand and let it out or reel it in.</li>
+									<li><strong>Shoot and cut silk.</strong> Aim, fire threads at a surface, stick the held end, cut threads, and pay out or reel in held lines.</li>
+									<li><strong>Prey that gets caught.</strong> Flies stick to the web. The spider can wrap them.</li>
+									<li><strong>Physical objects that meet the silk.</strong> Rigid bodies such as balls, boxes and capsules can fall onto a web, stick to it and push it.</li>
+								</ul>
+
+								<!-- 4. How it plays -->
+								<h2>How it plays</h2>
+								<p><strong>Core loop (today):</strong> explore the house, find somewhere to anchor silk (a wall, a ceiling, an existing web or a thread), shoot threads or hang to move around, and wait for flies to get stuck. Go to them and wrap them.</p>
+								<p><strong>Controls (keyboard and mouse; gamepad bindings exist but are still being tested):</strong></p>
+								<ul>
+									<li><strong>Move:</strong> W A S D</li>
+									<li><strong>Look:</strong> mouse</li>
+									<li><strong>Run:</strong> hold Shift</li>
+									<li><strong>Jump:</strong> Space</li>
+									<li><strong>Aim:</strong> hold right mouse button</li>
+									<li><strong>Shoot a thread or stick the held end:</strong> left mouse button (while aiming)</li>
+									<li><strong>Cut a thread:</strong> X</li>
+									<li><strong>Pay out / reel in a held thread:</strong> E / F</li>
+									<li><strong>Wrap a caught fly:</strong> G</li>
+									<li><strong>Eat a wrapped fly:</strong> H</li>
+									<li><strong>Toggle the controls HUD:</strong> F1</li>
+									<li><strong>Toggle the FPS monitor:</strong> O</li>
+								</ul>
+
+								<!-- 5. Tech -->
+								<h2>Tech</h2>
+								<p>Arachnid's silk runs on compute shaders. The simulation uses position-based dynamics (XPBD) on the GPU, with a fixed 60 Hz tick and several substeps per tick. Silk is drawn as a camera-facing ribbon, and physical objects are drawn with GPU instancing. The game is built in Unity 7000.0 (alpha) with URP 17.7 and the Input System. The simulation code is original and written for this project.</p>
+
+								<!-- 6. Where it is now -->
+								<h2>Where it is now</h2>
+								<p>Arachnid is a <strong>pre-release prototype</strong>. What works today:</p>
+								<ul>
+									<li>The silk simulation: threads and webs sag, stretch, stick, break and dissipate energy.</li>
+									<li>Spider hanging on a single thread and walking on silk.</li>
+									<li>Flies sticking to the web and being wrapped.</li>
+									<li>Silk breaking under force and strain.</li>
+									<li>An orb web builder that generates a web from a form-finding solve. It is an editor tool and a prototype. It is not yet easy for players to use.</li>
+								</ul>
+								<p>Still being tested or built:</p>
+								<ul>
+									<li>Shooting, thread grabbing, eating and the full capture loop.</li>
+									<li>Walking on room walls and ceilings with the current spider controller.</li>
+									<li>Performance. The target is 200+ fps with several large webs, and it is not met yet.</li>
+								</ul>
+
+								<!-- 7. Where it's going -->
+								<h2>Where it's going</h2>
+								<p>Everything in this section is <strong class="planned-tag">planned</strong>. None of it is in the game yet.</p>
+								<ul>
+									<li><strong>More prey (planned):</strong> mosquitoes, bees and moths, each with its own flight behaviour.</li>
+									<li><strong>Predators (planned):</strong> birds, lizards and frogs that threaten the spider.</li>
+									<li><strong>Boss fights (planned):</strong> a praying mantis or a wasp, each with a readable arena.</li>
+									<li><strong>A suburban neighbourhood (planned):</strong> about a dozen houses with gardens, bushes, grass and trees. The single house is the first test area.</li>
+									<li><strong>Survival (planned):</strong> web building as the main player activity, with hunger that rises over time and is reduced by eating, and health that can be lost to predators and bosses.</li>
+								</ul>
+
+								<!-- 8. Media -->
+								<h2>Media</h2>
+								<p>The gameplay demo is embedded at the top of this page. A playable build is coming soon.</p>
+								<p>
+									<!-- ASSET: itch.io link - hidden until the build is published -->
+									<a href="#" class="button" hidden data-asset="itch-io-link">Play the prototype on itch.io</a>
+								</p>
+								<h3>Screenshots</h3>
+								<div class="box alt screenshot-grid">
+									<div class="row gtr-50 gtr-uniform">
+										<div class="col-6"><span class="image fit"><img src="../images/demos/Arachnid/screenshot-1-spider-on-web.jpg" alt="The spider on a web, with the silk visible"></span></div>
+										<div class="col-6"><span class="image fit"><img src="../images/demos/Arachnid/screenshot-2-thread-sag.jpg" alt="A thread under load, showing sag and stretch"></span></div>
+										<div class="col-6"><span class="image fit"><img src="../images/demos/Arachnid/screenshot-3-fly-wrapped.jpg" alt="A fly stuck in the silk, being wrapped"></span></div>
+										<div class="col-6"><span class="image fit"><img src="../images/demos/Arachnid/screenshot-4-house-interior.jpg" alt="The spider in the suburban house environment"></span></div>
+									</div>
+								</div>
+
+								<!-- 9. Credits -->
+								<h2>Credits</h2>
+								<ul>
+									<li>House model: "American House" by AleixoAlonso on Sketchfab, licensed CC Attribution.</li>
+									<li>Textures: ambientCG, CC0.</li>
+									<li>Fly sound effects: original, synthesised for this project.</li>
+									<li>Silk, spider and fly code and models: original work by Magic Scripting.</li>
+								</ul>
+
+								<!-- 10. Call to action -->
+								<h2>Follow the project</h2>
+								<ul class="actions">
+									<!-- ASSET: LinkedIn link (Magic Scripting page) - TODO: replace # with the real URL -->
+									<li><a href="https://www.linkedin.com/company/magic-scripting/" class="button large" data-asset="linkedin-link">Follow Magic Scripting on LinkedIn for updates on Arachnid</a></li>
+								</ul>
+								<p><em>Made by Magic Scripting.</em></p>
+
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section>
+							<form method="post" action="mailto:contact@adem-rguez.com" enctype="text/plain">
+								<div class="fields">
+									<div class="field">
+										<label for="name">Name</label>
+										<input type="text" name="name" id="name" />
+									</div>
+									<div class="field">
+										<label for="email">Email</label>
+										<input type="text" name="email" id="email" />
+									</div>
+									<div class="field">
+										<label for="message">Message</label>
+										<textarea name="message" id="message" rows="3"></textarea>
+									</div>
+								</div>
+								<ul class="actions">
+									<li><input type="submit" value="Send Message" /></li>
+								</ul>
+							</form>
+						</section>
+						<section class="split contact">
+							<section class="alt">
+								<h3>Location</h3>
+								<p>Rennes, France</p>
+							</section>
+							<section>
+								<h3>Phone</h3>
+								<p><a href="tel:+330785360450">+33 07 85 36 04 50</a></p>
+							</section>
+							<section>
+								<h3>Email</h3>
+								<p><a href="mailto:contact@adem-rguez.com">contact@adem-rguez.com</a></p>
+							</section>
+							<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="https://www.linkedin.com/in/adem-rguez" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
+									<li><a href="https://www.malt.fr/profile/ademrguez"><img src="https://www.appvizer.fr/media/application/29443/logo/logo-malt.png" alt="Malt" style="width: 20px; height: 20px; vertical-align: middle;"><span class="label"></span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; Adem Rguez</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+			<script src="../assets/js/starfield.js"></script>
+			<script>
+				// Initialize starfield on page load
+				if (document.readyState === 'loading') {
+					document.addEventListener('DOMContentLoaded', initStarfield);
+				} else {
+					initStarfield();
+				}
+			</script>
+
+	</body>
+</html>
